@@ -1173,8 +1173,9 @@ def public_view(stats, previous=None):
 
 
 def main():
-    token = os.environ.get("FLEX_TOKEN")
-    query_id = os.environ.get("FLEX_QUERY_ID")
+    # Strip stray whitespace/newlines that can sneak in when pasting secrets.
+    token = (os.environ.get("FLEX_TOKEN") or "").strip()
+    query_id = (os.environ.get("FLEX_QUERY_ID") or "").strip()
 
     if not token or not query_id:
         print("FLEX_TOKEN and FLEX_QUERY_ID must be set as environment variables.", file=sys.stderr)
