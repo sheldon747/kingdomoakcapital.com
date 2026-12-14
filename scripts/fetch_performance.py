@@ -1073,7 +1073,7 @@ def compute_stats(xml_text: str) -> dict:
 # performance whenever money is added or taken out (Jan 21 2026 is a
 # deposit day, for example). Public return, drawdown, monthly returns
 # and the indexed chart are therefore time-weighted: each day's return
-# is (NAV_today - net_deposits_today) / NAV_yesterday - 1, chained.
+# is NAV_today / (NAV_yesterday + net_deposits_today) - 1, chained.
 # This matches how IBKR's PortfolioAnalyst reports TWR.
 #
 # The Flex Query must include the "Cash Transactions" section with
@@ -1110,7 +1110,10 @@ def time_weighted(rows: list, flows: dict) -> dict:
     rows = [r for r in rows if r[1] > 0]
     index, level = [[rows[0][0], 100.0]], 100.0
     for (d0, n0), (d1, n1) in zip(rows, rows[1:]):
-        r = (n1 - flows.get(d1, 0.0)) / n0 - 1.0
+        # Cash flows are treated as arriving at the start of the day,
+        # the same convention IBKR PortfolioAnalyst uses for its TWR.
+        base = n0 + flows.get(d1, 0.0)
+        r = n1 / base - 1.0 if base > 0 else 0.0
         level *= 1.0 + r
         index.append([d1, level])
     peak, mdd = 100.0, 0.0
