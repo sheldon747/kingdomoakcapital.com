@@ -2,10 +2,10 @@
   "win_rate_pct": 52.4,
   "profit_factor": 0.93,
   "total_trades": 1328,
-  "total_trading_days": 241,
+  "total_trading_days": 242,
   "twr_start": "20260114",
-  "period_end": "20261223",
-  "return_pct": -29.67,
+  "period_end": "20261224",
+  "return_pct": -29.58,
   "max_drawdown_pct": -61.01,
   "monthly_returns": {
     "2026": {
@@ -20,8 +20,8 @@
       "Sep": 3.28,
       "Oct": -18.41,
       "Nov": 40.57,
-      "Dec": -33.18,
-      "YTD": -29.67
+      "Dec": -33.09,
+      "YTD": -29.58
     }
   },
   "equity_index": [
@@ -1008,8 +1008,12 @@
     [
       "20261223",
       70.33
+    ],
+    [
+      "20261224",
+      70.42
     ]
   ],
   "return_method": "time-weighted",
-  "updated_at": "2026-12-25T00:01:47+00:00"
+  "updated_at": "2026-12-25T08:51:17+00:00"
 }
