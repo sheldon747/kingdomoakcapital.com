@@ -2,9 +2,9 @@
   "win_rate_pct": 52.4,
   "profit_factor": 0.93,
   "total_trades": 1328,
-  "total_trading_days": 242,
+  "total_trading_days": 243,
   "twr_start": "20260114",
-  "period_end": "20261224",
+  "period_end": "20261225",
   "return_pct": -29.58,
   "max_drawdown_pct": -61.01,
   "monthly_returns": {
@@ -1012,8 +1012,12 @@
     [
       "20261224",
       70.42
+    ],
+    [
+      "20261225",
+      70.42
     ]
   ],
   "return_method": "time-weighted",
-  "updated_at": "2026-12-25T22:41:50+00:00"
+  "updated_at": "2026-12-26T05:33:01+00:00"
 }
