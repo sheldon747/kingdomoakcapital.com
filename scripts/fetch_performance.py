@@ -61,7 +61,12 @@ from urllib.error import URLError
 SEND_REQUEST_URL = "https://ndcdyn.interactivebrokers.com/AccountManagement/FlexWebService/SendRequest"
 GET_STATEMENT_URL = "https://ndcdyn.interactivebrokers.com/AccountManagement/FlexWebService/GetStatement"
 
-MAX_POLL_ATTEMPTS = 10
+# IBKR sometimes takes longer than 2.5 minutes to generate the
+# statement (error 1019 while it works), especially around holidays.
+# Poll for up to ~5 minutes before giving up; the workflow reruns
+# every 2 hours, so a hard failure here only creates a failure email
+# for data that is already current.
+MAX_POLL_ATTEMPTS = 20
 POLL_DELAY_SECONDS = 15
 EPSILON = 1e-6
 
